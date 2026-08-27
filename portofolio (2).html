@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Prestasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0C;
+    --paper:#F3EFE3;
+    --marvel-red:#E4232A;
+    --marvel-red-dark:#A9181D;
+    --hero-gold:#FFC72C;
+    --panel-blue:#1B3E8C;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:radial-gradient(circle, rgba(11,11,12,0.08) 1px, transparent 1px);
+    background-size:14px 14px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  ::selection{background:var(--hero-gold); color:var(--ink);}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .eyebrow{
+    font-family:'Oswald',sans-serif; font-weight:700; letter-spacing:.18em;
+    text-transform:uppercase; font-size:13px; color:var(--marvel-red-dark);
+  }
+  h1,h2,h3{font-family:'Bangers', cursive; letter-spacing:.03em; margin:0; line-height:1;}
+
+  .nav{
+    position:sticky; top:0; z-index:50; background:var(--ink); border-bottom:5px solid var(--marvel-red);
+    display:flex; align-items:center; justify-content:space-between; padding:14px 24px;
+  }
+  .nav-brand{font-family:'Bangers',cursive; color:var(--hero-gold); font-size:26px; letter-spacing:.04em;}
+  .nav-links{display:flex; gap:22px; list-style:none; margin:0; padding:0; flex-wrap:wrap;}
+  .nav-links a{
+    color:var(--paper); text-decoration:none; font-family:'Oswald',sans-serif; font-weight:600;
+    font-size:14px; letter-spacing:.05em; text-transform:uppercase; border-bottom:2px solid transparent; padding-bottom:2px;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{border-color:var(--hero-gold); color:var(--hero-gold);}
+  .nav-toggle{display:none;}
+  @media (max-width:720px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:var(--ink);
+      flex-direction:column; padding:16px 24px; gap:14px; border-bottom:5px solid var(--marvel-red); display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{
+      display:inline-flex; background:none; border:2px solid var(--paper); color:var(--paper);
+      font-family:'Oswald',sans-serif; font-weight:600; padding:6px 12px; cursor:pointer; border-radius:4px;
+    }
+  }
+
+  section{padding:72px 24px; max-width:1100px; margin:0 auto;}
+
+  .hero{
+    position:relative; overflow:hidden; background:var(--ink); padding:90px 24px 110px;
+    text-align:center; border-bottom:6px solid var(--marvel-red);
+  }
+  .hero-burst{
+    position:absolute; top:50%; left:50%; width:900px; height:900px; transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(var(--marvel-red-dark) 0deg 9deg, transparent 9deg 18deg);
+    opacity:.35; border-radius:50%;
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .hero .eyebrow{color:var(--hero-gold);}
+  .hero-photo-frame{
+    width:170px; height:170px; margin:22px auto 10px; border-radius:50%; border:6px solid var(--hero-gold);
+    background:var(--panel-blue); display:flex; align-items:center; justify-content:center; overflow:hidden;
+    box-shadow:0 0 0 6px var(--ink), 0 0 0 10px var(--marvel-red);
+  }
+  .hero-photo-frame img{width:100%; height:100%; object-fit:cover;}
+  .hero-photo-frame .placeholder-txt{color:var(--paper); font-family:'Oswald',sans-serif; font-size:13px; text-align:center; padding:8px;}
+  .hero h1{
+    color:var(--paper); font-size:clamp(48px,10vw,96px); -webkit-text-stroke:2px var(--marvel-red);
+    text-shadow:5px 5px 0 var(--marvel-red); margin-top:14px; outline:none;
+  }
+  .hero .tagline{
+    color:var(--hero-gold); font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase;
+    letter-spacing:.08em; font-size:15px; margin-top:14px; outline:none;
+  }
+  .hero .school{color:var(--paper); font-family:'Oswald',sans-serif; font-size:16px; margin-top:6px; opacity:.85; outline:none;}
+  .stat-strip{display:flex; justify-content:center; gap:14px; margin-top:38px; flex-wrap:wrap;}
+  .stat-chip{
+    background:var(--hero-gold); color:var(--ink); font-family:'Oswald',sans-serif; font-weight:700;
+    padding:10px 18px; border-radius:4px; border:3px solid var(--ink); transform:rotate(-2deg);
+    font-size:14px; text-transform:uppercase; letter-spacing:.03em;
+  }
+  .stat-chip:nth-child(2){transform:rotate(1.5deg); background:var(--marvel-red); color:var(--paper);}
+  .stat-chip:nth-child(3){transform:rotate(-1deg);}
+  .stat-chip:nth-child(4){transform:rotate(2deg); background:var(--marvel-red); color:var(--paper);}
+
+  .sec-head{margin-bottom:36px; text-align:center;}
+  .sec-head h2{font-size:clamp(34px,6vw,54px); color:var(--ink); -webkit-text-stroke:1.5px var(--ink);}
+  .sec-head .eyebrow{display:block; margin-bottom:6px;}
+  .sec-underline{
+    width:90px; height:8px; background:var(--marvel-red); margin:14px auto 0;
+    clip-path:polygon(0 0,100% 20%,100% 100%,0 80%);
+  }
+
+  .bio-panel{
+    background:#fff; border:4px solid var(--ink); border-radius:6px; padding:26px 28px;
+    max-width:760px; margin:0 auto; box-shadow:8px 8px 0 var(--marvel-red);
+  }
+  .bio-panel p{font-size:16px; line-height:1.7; margin:0; outline:none;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px;}
+  .panel{
+    position:relative; background:#fff; border:4px solid var(--ink); border-radius:6px;
+    padding:22px 20px 24px; box-shadow:7px 7px 0 var(--ink); transition:transform .15s ease;
+  }
+  .panel:nth-child(odd){transform:rotate(-1deg);}
+  .panel:nth-child(even){transform:rotate(1deg);}
+  .panel:hover, .panel:focus-within{transform:rotate(0) translateY(-4px);}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; font-family:'Oswald',sans-serif; font-weight:700;
+    font-size:12px; text-transform:uppercase; letter-spacing:.05em; padding:5px 12px; border-radius:20px;
+    border:2px solid var(--ink); margin-bottom:12px;
+  }
+  .badge.emas{background:var(--hero-gold); color:var(--ink);}
+  .badge.merah{background:var(--marvel-red); color:var(--paper);}
+  .panel h3{
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:19px; letter-spacing:0;
+    text-transform:none; margin-bottom:6px; color:var(--ink);
+  }
+  .panel .kategori{
+    font-size:12px; color:var(--marvel-red-dark); font-family:'Oswald',sans-serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;
+  }
+  .panel p.desc{font-size:14px; line-height:1.6; color:#333; margin:0;}
+  .panel .year{
+    position:absolute; top:-14px; right:-10px; background:var(--panel-blue); color:#fff;
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; padding:6px 12px;
+    border-radius:4px; border:3px solid var(--ink);
+  }
+  .add-btn{
+    font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.05em;
+    background:var(--ink); color:var(--paper); border:3px solid var(--ink); border-radius:4px;
+    padding:12px 22px; cursor:pointer; font-size:14px; display:inline-flex; align-items:center; gap:8px;
+  }
+  .add-btn:hover, .add-btn:focus-visible{background:var(--marvel-red); border-color:var(--marvel-red);}
+  .center{text-align:center; margin-top:30px;}
+
+  .achv-form{
+    background:#fff; border:4px dashed var(--ink); border-radius:6px; padding:22px;
+    max-width:520px; margin:24px auto 0; display:none;
+  }
+  .achv-form.open{display:block;}
+  .achv-form label{display:block; font-family:'Oswald',sans-serif; font-weight:600; font-size:13px; text-transform:uppercase; margin:12px 0 5px;}
+  .achv-form input, .achv-form textarea, .achv-form select{
+    width:100%; padding:10px 12px; border:2px solid var(--ink); border-radius:4px;
+    font-family:'Inter',sans-serif; font-size:14px; background:var(--paper);
+  }
+  .achv-form textarea{resize:vertical; min-height:70px;}
+  .achv-form .row{display:flex; gap:12px;}
+  .achv-form .row > div{flex:1;}
+  .form-actions{display:flex; gap:10px; margin-top:16px;}
+  .btn-secondary{
+    font-family:'Oswald',sans-serif; font-weight:600; background:transparent; border:2px solid var(--ink);
+    color:var(--ink); padding:9px 16px; border-radius:4px; cursor:pointer; font-size:13px; text-transform:uppercase;
+  }
+  .error-txt{color:var(--marvel-red-dark); font-size:12px; margin-top:4px; display:none; font-family:'Oswald',sans-serif;}
+
+  .delete-x{
+    position:absolute; bottom:10px; right:10px; background:none; border:none; cursor:pointer;
+    color:#aaa; font-size:13px; font-family:'Oswald',sans-serif; text-decoration:underline;
+  }
+  .delete-x:hover{color:var(--marvel-red);}
+
+  .tabs{display:flex; justify-content:center; gap:10px; margin-bottom:30px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    background:#fff; border:3px solid var(--ink); border-radius:30px; padding:10px 22px; cursor:pointer; font-size:13px;
+  }
+  .tab-btn.active{background:var(--marvel-red); color:#fff; border-color:var(--marvel-red);}
+  .upload-zone{
+    border:4px dashed var(--panel-blue); border-radius:10px; padding:34px 20px; text-align:center;
+    background:rgba(27,62,140,.05); margin-bottom:28px; cursor:pointer;
+  }
+  .upload-zone:hover, .upload-zone:focus-visible{background:rgba(27,62,140,.1);}
+  .upload-zone p{font-family:'Oswald',sans-serif; font-weight:600; margin:0 0 4px; color:var(--panel-blue);}
+  .upload-zone span{font-size:12px; color:#666;}
+  .media-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px;}
+  .media-card{position:relative; border:3px solid var(--ink); border-radius:6px; overflow:hidden; background:#fff; box-shadow:4px 4px 0 var(--ink);}
+  .media-card img{width:100%; height:150px; object-fit:cover;}
+  .media-card .cap{font-family:'Oswald',sans-serif; font-size:12px; padding:8px 10px; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:6px;}
+  .media-card .cap button{background:none; border:none; color:var(--marvel-red-dark); cursor:pointer; font-size:11px; text-decoration:underline; flex-shrink:0;}
+  .empty-note{font-family:'Oswald',sans-serif; text-align:center; color:#777; font-size:14px; padding:20px;}
+  .loading-note{font-family:'Oswald',sans-serif; text-align:center; color:#777; font-size:14px; padding:10px;}
+
+  .contact-panel{background:var(--ink); border-radius:10px; padding:36px 30px; max-width:600px; margin:0 auto; border:4px solid var(--marvel-red);}
+  .contact-row{display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.15);}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .lbl{font-family:'Oswald',sans-serif; font-weight:700; color:var(--hero-gold); text-transform:uppercase; font-size:12px; letter-spacing:.05em; width:90px; flex-shrink:0;}
+  .contact-row .val{color:var(--paper); font-size:15px; outline:none; flex:1;}
+
+  .edit-toggle{
+    position:fixed; bottom:20px; right:20px; z-index:60; background:var(--marvel-red); color:#fff;
+    border:3px solid var(--ink); border-radius:50px; padding:13px 22px; font-family:'Oswald',sans-serif;
+    font-weight:700; text-transform:uppercase; cursor:pointer; box-shadow:4px 4px 0 var(--ink); font-size:13px;
+  }
+  .edit-toggle.active{background:var(--hero-gold); color:var(--ink);}
+  [contenteditable="true"]{outline:2px dashed var(--marvel-red); background:rgba(228,35,42,.06); border-radius:3px;}
+
+  footer{text-align:center; padding:30px; font-family:'Oswald',sans-serif; font-size:12px; color:#888;}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
+
+  @media print{
+    .edit-toggle, .nav, .add-btn, .achv-form, .upload-zone, .tabs, .delete-x, .media-card .cap button{display:none !important;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">Portofolio prestasi akademik siswa SMA Negeri 1 Temon, berisi daftar prestasi, sertifikat, dan galeri foto</h1>
+
+<nav class="nav">
+  <div class="nav-brand">PORTOFOLIO</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰ Menu</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#beranda">Beranda</a></li>
+    <li><a href="#prestasi">Prestasi</a></li>
+    <li><a href="#sertifikat">Sertifikat &amp; Foto</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="beranda">
+  <div class="hero-burst" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Portofolio Prestasi Akademik</span>
+    <div class="hero-photo-frame" id="heroPhotoFrame">
+      <span class="placeholder-txt">Klik "Mode Edit" lalu unggah foto profil di bagian Galeri</span>
+    </div>
+    <h1 contenteditable="false" id="fName" tabindex="-1">NAMA KAMU</h1>
+    <p class="tagline" contenteditable="false" id="fTagline" tabindex="-1">Calon Penerima Beasiswa &bull; Pejuang Prestasi</p>
+    <p class="school" contenteditable="false" id="fSchool" tabindex="-1">SMA Negeri 1 Temon</p>
+    <div class="stat-strip" id="statStrip"></div>
+  </div>
+</header>
+
+<section id="tentang">
+  <div class="sec-head">
+    <span class="eyebrow">Origin Story</span>
+    <h2>Tentang Saya</h2>
+    <div class="sec-underline"></div>
+  </div>
+  <div class="bio-panel">
+    <p contenteditable="false" id="fBio" tabindex="-1">Tulis cerita singkat tentang dirimu di sini &mdash; siapa kamu, apa yang kamu pelajari di SMA Negeri 1 Temon, dan kenapa prestasi-prestasi di bawah ini penting buatmu. Klik tombol "Mode Edit" di pojok kanan bawah untuk mulai menulis.</p>
+  </div>
+</section>
+
+<section id="prestasi">
+  <div class="sec-head">
+    <span class="eyebrow">Hall of Achievements</span>
+    <h2>Prestasi &amp; Penghargaan</h2>
+    <div class="sec-underline"></div>
+  </div>
+  <div class="grid" id="achvGrid"></div>
+  <div class="center">
+    <button class="add-btn" id="addAchvBtn" type="button"><span aria-hidden="true">+</span> Tambah Prestasi</button>
+  </div>
+  <form class="achv-form" id="achvForm">
+    <label for="af-title">Nama prestasi</label>
+    <input id="af-title" type="text" placeholder="Contoh: Juara 1 OSN Matematika">
+    <div class="row">
+      <div>
+        <label for="af-medal">Jenis penghargaan</label>
+        <select id="af-medal">
+          <option value="emas">Medali emas / Juara 1</option>
+          <option value="lainnya">Penghargaan lain</option>
+        </select>
+      </div>
+      <div>
+        <label for="af-year">Tahun</label>
+        <input id="af-year" type="text" placeholder="2024">
+      </div>
+    </div>
+    <label for="af-cat">Kategori / tingkat lomba</label>
+    <input id="af-cat" type="text" placeholder="Contoh: Tingkat Nasional">
+    <label for="af-desc">Deskripsi singkat</label>
+    <textarea id="af-desc" placeholder="Ceritakan sedikit tentang pencapaian ini..."></textarea>
+    <p class="error-txt" id="af-error">Isi nama prestasi terlebih dahulu.</p>
+    <p class="error-txt" id="af-save-status" style="color:#1B7A3D;"></p>
+    <div class="form-actions">
+      <button type="submit" class="add-btn" id="af-submit-btn">Simpan</button>
+      <button type="button" class="btn-secondary" id="af-cancel">Batal</button>
+    </div>
+  </form>
+</section>
+
+<section id="sertifikat">
+  <div class="sec-head">
+    <span class="eyebrow">Bukti Fisik</span>
+    <h2>Sertifikat &amp; Galeri Foto</h2>
+    <div class="sec-underline"></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-type="sertifikat" type="button">Sertifikat</button>
+    <button class="tab-btn" data-type="foto" type="button">Foto Kegiatan</button>
+  </div>
+  <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Unggah gambar sertifikat">
+    <p>Klik atau seret gambar ke sini untuk mengunggah</p>
+    <span>JPG / PNG, gambar akan otomatis dikompres agar hemat ruang penyimpanan</span>
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+  </div>
+  <p class="loading-note" id="mediaLoading">Memuat data tersimpan...</p>
+  <div class="media-grid" id="mediaGrid"></div>
+  <p class="empty-note" id="mediaEmpty" style="display:none;">Belum ada item di kategori ini. Unggah gambar pertamamu di atas.</p>
+</section>
+
+<section id="kontak">
+  <div class="sec-head">
+    <span class="eyebrow">Hubungi Aku</span>
+    <h2>Kontak</h2>
+    <div class="sec-underline"></div>
+  </div>
+  <div class="contact-panel">
+    <div class="contact-row"><span class="lbl">Email</span><span class="val" contenteditable="false" id="fEmail" tabindex="-1">namamu@email.com</span></div>
+    <div class="contact-row"><span class="lbl">WhatsApp</span><span class="val" contenteditable="false" id="fPhone" tabindex="-1">08xx-xxxx-xxxx</span></div>
+    <div class="contact-row"><span class="lbl">Instagram</span><span class="val" contenteditable="false" id="fIg" tabindex="-1">@username</span></div>
+  </div>
+</section>
+
+<footer>Dibuat dengan bangga oleh siswa SMA Negeri 1 Temon &mdash; klik "Cetak" di browser untuk menyimpan sebagai PDF.</footer>
+
+<button class="edit-toggle" id="editToggle" type="button">Mode Edit</button>
+
+<script>
+(function(){
+  var editableIds = ['fName','fTagline','fSchool','fBio','fEmail','fPhone','fIg'];
+  var editing = false;
+
+  var editToggle = document.getElementById('editToggle');
+  editToggle.addEventListener('click', function(){
+    editing = !editing;
+    editToggle.classList.toggle('active', editing);
+    editToggle.textContent = editing ? 'Selesai Edit' : 'Mode Edit';
+    editableIds.forEach(function(id){
+      var el = document.getElementById(id);
+      el.setAttribute('contenteditable', editing ? 'true' : 'false');
+      el.setAttribute('tabindex', editing ? '0' : '-1');
+    });
+  });
+
+  editableIds.forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('blur', function(){ saveProfile(); });
+  });
+
+  async function loadProfile(){
+    try{
+      var res = await window.storage.get('portfolio-profile', false);
+      if(res && res.value){
+        var data = JSON.parse(res.value);
+        editableIds.forEach(function(id){
+          if(data[id] !== undefined){ document.getElementById(id).textContent = data[id]; }
+        });
+      }
+    }catch(err){
+      console.log('Belum ada profil tersimpan, memakai teks contoh.');
+    }
+  }
+
+  async function saveProfile(){
+    var data = {};
+    editableIds.forEach(function(id){ data[id] = document.getElementById(id).textContent.trim(); });
+    try{
+      await window.storage.set('portfolio-profile', JSON.stringify(data), false);
+    }catch(err){
+      console.error('Gagal menyimpan profil', err);
+    }
+  }
+
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+
+  var defaultAchievements = [
+    { id:'a1', title:'Olimpiade Sains Nasional (OSN)', medal:'emas', year:'2024', cat:'Tingkat Nasional', desc:'Meraih medali emas pada ajang OSN, membuktikan penguasaan mendalam pada bidang sains yang dilombakan.' },
+    { id:'a2', title:'Festival Olimpiade Informatika', medal:'emas', year:'2024', cat:'Bidang Informatika', desc:'Meraih medali emas dalam Festival Olimpiade Informatika berkat kemampuan berpikir logis dan pemecahan masalah.' },
+    { id:'a3', title:'Lomba Poster Telkomsel', medal:'lainnya', year:'2024', cat:'10 Besar Tingkat Nasional', desc:'Berhasil masuk 10 besar dalam kompetisi desain poster yang diselenggarakan oleh Telkomsel tingkat nasional.' },
+    { id:'a4', title:'LKN', medal:'lainnya', year:'2024', cat:'Kompetisi Nasional', desc:'Berpartisipasi dan meraih prestasi pada ajang LKN. Klik "Mode Edit" lalu edit kartu ini untuk melengkapi detail lomba.' }
+  ];
+
+  var achvGrid = document.getElementById('achvGrid');
+  var achievements = [];
+
+  function renderStats(){
+    var strip = document.getElementById('statStrip');
+    var emas = achievements.filter(function(a){ return a.medal === 'emas'; }).length;
+    strip.innerHTML =
+      '<div class="stat-chip">' + achievements.length + ' Prestasi</div>' +
+      '<div class="stat-chip">' + emas + ' Medali Emas</div>' +
+      '<div class="stat-chip">SMA N 1 Temon</div>' +
+      '<div class="stat-chip">' + new Date().getFullYear() + '</div>';
+  }
+
+  function renderAchievements(){
+    achvGrid.innerHTML = '';
+    achievements.forEach(function(a){
+      var el = document.createElement('div');
+      el.className = 'panel';
+      var badgeClass = a.medal === 'emas' ? 'emas' : 'merah';
+      var badgeText = a.medal === 'emas' ? 'Medali Emas' : 'Penghargaan';
+      el.innerHTML =
+        (a.year ? '<span class="year">' + escapeHtml(a.year) + '</span>' : '') +
+        '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
+        '<h3>' + escapeHtml(a.title) + '</h3>' +
+        (a.cat ? '<div class="kategori">' + escapeHtml(a.cat) + '</div>' : '') +
+        '<p class="desc">' + escapeHtml(a.desc || '') + '</p>' +
+        '<button class="delete-x" data-id="' + a.id + '" type="button">Hapus</button>';
+      achvGrid.appendChild(el);
+    });
+    achvGrid.querySelectorAll('.delete-x').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        achievements = achievements.filter(function(a){ return a.id !== btn.getAttribute('data-id'); });
+        renderAchievements();
+        var saved = await saveAchievements();
+        if(!saved){
+          alert('Prestasi dihapus dari tampilan, tapi gagal disimpan permanen. Coba muat ulang halaman lalu hapus lagi.');
+        }
+      });
+    });
+    renderStats();
+  }
+
+  function escapeHtml(str){
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function loadAchievements(){
+    try{
+      var res = await window.storage.get('portfolio-achievements', false);
+      if(res && res.value){
+        achievements = JSON.parse(res.value);
+      }else{
+        achievements = defaultAchievements;
+      }
+    }catch(err){
+      achievements = defaultAchievements;
+    }
+    renderAchievements();
+  }
+
+  async function saveAchievements(){
+    try{
+      var result = await window.storage.set('portfolio-achievements', JSON.stringify(achievements), false);
+      if(!result){ throw new Error('Penyimpanan tidak mengembalikan hasil'); }
+      return true;
+    }catch(err){
+      console.error('Gagal menyimpan prestasi', err);
+      return false;
+    }
+  }
+
+  var addAchvBtn = document.getElementById('addAchvBtn');
+  var achvForm = document.getElementById('achvForm');
+  var afCancel = document.getElementById('af-cancel');
+  var afError = document.getElementById('af-error');
+
+  addAchvBtn.addEventListener('click', function(){
+    achvForm.classList.toggle('open');
+  });
+  afCancel.addEventListener('click', function(){
+    achvForm.classList.remove('open');
+    achvForm.reset();
+    afError.style.display = 'none';
+  });
+
+  var afSaveStatus = document.getElementById('af-save-status');
+  var afSubmitBtn = document.getElementById('af-submit-btn');
+
+  achvForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var title = document.getElementById('af-title').value.trim();
+    if(!title){
+      afError.style.display = 'block';
+      afSaveStatus.style.display = 'none';
+      return;
+    }
+    afError.style.display = 'none';
+    var newItem = {
+      id: 'a' + Date.now(),
+      title: title,
+      medal: document.getElementById('af-medal').value,
+      year: document.getElementById('af-year').value.trim(),
+      cat: document.getElementById('af-cat').value.trim(),
+      desc: document.getElementById('af-desc').value.trim()
+    };
+    achievements.unshift(newItem);
+    renderAchievements();
+
+    afSubmitBtn.disabled = true;
+    afSubmitBtn.textContent = 'Menyimpan...';
+    var saved = await saveAchievements();
+    afSubmitBtn.disabled = false;
+    afSubmitBtn.textContent = 'Simpan';
+
+    if(saved){
+      var formEl = achvForm;
+      formEl.reset();
+      formEl.classList.remove('open');
+    }else{
+      afSaveStatus.style.color = '#A9181D';
+      afSaveStatus.style.display = 'block';
+      afSaveStatus.textContent = 'Prestasi ditampilkan, tapi gagal disimpan permanen. Coba klik Simpan sekali lagi sebelum menutup halaman ini.';
+    }
+  });
+
+  var currentTab = 'sertifikat';
+  var mediaItems = [];
+  var mediaGrid = document.getElementById('mediaGrid');
+  var mediaEmpty = document.getElementById('mediaEmpty');
+  var mediaLoading = document.getElementById('mediaLoading');
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTab = btn.getAttribute('data-type');
+      renderMedia();
+    });
+  });
+
+  function renderMedia(){
+    var filtered = mediaItems.filter(function(m){ return m.type === currentTab; });
+    mediaGrid.innerHTML = '';
+    mediaEmpty.style.display = filtered.length ? 'none' : 'block';
+    filtered.forEach(function(m){
+      var card = document.createElement('div');
+      card.className = 'media-card';
+      card.innerHTML =
+        '<img src="' + m.dataUrl + '" alt="' + escapeHtml(m.name) + '">' +
+        '<div class="cap"><span>' + escapeHtml(m.name) + '</span><button type="button" data-id="' + m.id + '">Hapus</button></div>';
+      mediaGrid.appendChild(card);
+    });
+    mediaGrid.querySelectorAll('.cap button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        mediaItems = mediaItems.filter(function(m){ return m.id !== btn.getAttribute('data-id'); });
+        renderMedia();
+        saveMedia();
+      });
+    });
+  }
+
+  async function loadMedia(){
+    mediaLoading.style.display = 'block';
+    try{
+      var res = await window.storage.get('portfolio-media', false);
+      if(res && res.value){
+        mediaItems = JSON.parse(res.value);
+      }
+    }catch(err){
+      mediaItems = [];
+    }
+    mediaLoading.style.display = 'none';
+    renderMedia();
+    applyHeroPhoto();
+  }
+
+  async function saveMedia(){
+    try{
+      var result = await window.storage.set('portfolio-media', JSON.stringify(mediaItems), false);
+      if(!result){ console.error('Penyimpanan gagal, coba unggah gambar dengan ukuran lebih kecil.'); }
+    }catch(err){
+      console.error('Gagal menyimpan galeri', err);
+      alert('Gagal menyimpan gambar. Coba unggah gambar dengan ukuran file lebih kecil.');
+    }
+    applyHeroPhoto();
+  }
+
+  function applyHeroPhoto(){
+    var frame = document.getElementById('heroPhotoFrame');
+    var photo = mediaItems.find(function(m){ return m.type === 'foto'; });
+    if(photo){
+      frame.innerHTML = '<img src="' + photo.dataUrl + '" alt="Foto profil">';
+    }
+  }
+
+  function resizeImage(file){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(e){
+        var img = new Image();
+        img.onload = function(){
+          var maxW = 900;
+          var scale = Math.min(1, maxW / img.width);
+          var canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  var uploadZone = document.getElementById('uploadZone');
+  var fileInput = document.getElementById('fileInput');
+  uploadZone.addEventListener('click', function(){ fileInput.click(); });
+  uploadZone.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); }
+  });
+  uploadZone.addEventListener('dragover', function(e){ e.preventDefault(); });
+  uploadZone.addEventListener('drop', function(e){
+    e.preventDefault();
+    handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function(){
+    handleFiles(fileInput.files);
+    fileInput.value = '';
+  });
+
+  async function handleFiles(fileList){
+    var files = Array.prototype.slice.call(fileList).filter(function(f){ return f.type.indexOf('image/') === 0; });
+    if(!files.length) return;
+    for(var i = 0; i < files.length; i++){
+      try{
+        var dataUrl = await resizeImage(files[i]);
+        mediaItems.unshift({
+          id: 'm' + Date.now() + i,
+          type: currentTab,
+          name: files[i].name,
+          dataUrl: dataUrl
+        });
+      }catch(err){
+        console.error('Gagal memproses gambar', err);
+      }
+    }
+    renderMedia();
+    saveMedia();
+  }
+
+  loadProfile();
+  loadAchievements();
+  loadMedia();
+})();
+</script>
+</body>
+</html>
